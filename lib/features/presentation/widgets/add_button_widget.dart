@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:week3_provider_clean_architecture/features/domain/entities/product.dart';
 import 'package:week3_provider_clean_architecture/features/presentation/providers/cart_provider.dart';
 
-class AddButton extends StatelessWidget {
-  final String item;
-  const AddButton({required this.item, super.key});
+class AddButtonWidget extends StatelessWidget {
+  final Product product;
+  const AddButtonWidget({required this.product, super.key});
   @override
   Widget build(BuildContext context) {
-    final isInCart = context.select<CartModel, bool>((cart) => cart.isInCart(item));
-
+    final isInCart = context.select<CartProvider, bool>(
+      (provider) => provider.isInCart(product.id),
+    );
     return TextButton(
       onPressed: isInCart
           ? null
-          : () {
-            context.read<CartModel>().addItem(item);
-          },
+          : () => context.read<CartProvider>().addItem(product),
       child: isInCart
           ? const Icon(Icons.check, color: Colors.green)
           : const Text('TAMBAH'),
