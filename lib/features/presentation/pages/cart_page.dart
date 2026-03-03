@@ -7,7 +7,7 @@ class MyCart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cart = context.watch<CartModel>();
+    final cart = context.watch<CartProvider>();
 
     return Scaffold(
       appBar: AppBar(
@@ -20,7 +20,7 @@ class MyCart extends StatelessWidget {
               itemCount: cart.items.length,
               itemBuilder: (context, index) => ListTile(
                 leading: const Icon(Icons.fastfood),
-                title: Text(cart.items[index]),
+                title: Text(cart.items[index].name),
               ),
             ),
           ),
