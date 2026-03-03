@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:week3_provider_clean_architecture/features/domain/entities/product.dart';
+import 'package:week3_provider_clean_architecture/features/domain/repositories/cart_repository.dart';
 
-class CartModel extends ChangeNotifier {
-  final List<String> _items = [];
-
-  List<String> get items => _items;
-
-  void addItem(String item) {
-    _items.add(item);
+class CartProvider extends ChangeNotifier {
+  final CartRepository _repository;
+  // Dependency Injection melalui constructor
+  CartProvider({required CartRepository repository}) : _repository = repository;
+  List<Product> get items => _repository.getCartItems();
+  void addItem(Product product) {
+    _repository.addItem(product);
     notifyListeners();
   }
 
   void removeAll() {
-    _items.clear();
+    _repository.removeAllItems();
     notifyListeners();
   }
+
+  bool isInCart(String productId) => _repository.isItemInCart(productId);
 }
