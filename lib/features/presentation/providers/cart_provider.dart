@@ -9,4 +9,9 @@ class CartModel extends ChangeNotifier {
     _items.add(item);
     notifyListeners();
   }
+
+  void removeAll() {
+    _items.clear();
+    notifyListeners();
+  }
 }
