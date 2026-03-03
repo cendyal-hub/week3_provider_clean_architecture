@@ -8,7 +8,8 @@ class CatalogPage extends StatelessWidget {
   static final List<Product> _products = [
     Product(id: '1', name: 'Nasi Goreng', price: 15000),
     Product(id: '2', name: 'Sate Ayam', price: 20000),
-    Product(id: '3', name: 'Es Teh', price: 5000),
+    Product(id: '3', name: 'Bakmi', price: 25000),
+    Product(id: '4', name: 'Es Teh', price: 5000),
   ];
   @override
   Widget build(BuildContext context) {
